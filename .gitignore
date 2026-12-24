@@ -1,0 +1,20 @@
+node_modules/
+logs/
+.env
+.env.*
+!.env.example
+data/
+*.pdf
+*.wav
+*.webm
+*.mp3
+*.log
+.venv/
+venv/
+__pycache__/
+coverage/
+.scannerwork/
+dist/
+
+# Generated integrity metadata belongs to release artifacts, not Git history.
+/SOURCE_MANIFEST.json

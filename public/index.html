@@ -1,0 +1,1372 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark" data-layout="focus" data-collapsed="false" data-spoken="18" data-split="44">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>InterviewLab • Studio Hybrid</title>
+  <script src="/theme-init.js"></script>
+  <link rel="stylesheet" href="/studio-tokens.css" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/study-architecture.css" />
+  <script src="/app.js?v=20261203-studio-hybrid" type="module" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Ir para o conteúdo principal</a>
+
+  <div id="studioShell" class="studio-shell">
+    <!-- Shared Application Header -->
+    <header class="studio-topbar no-print">
+      <div class="topbar-left">
+        <button id="sidebarCollapseBtn" type="button" class="icon-btn ghost" aria-expanded="true" aria-controls="workspaceSidebar" aria-label="Recolher ou expandir barra lateral" title="Recolher barra lateral">
+          <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <a class="brand-link" href="#copilot" data-module="copilot">
+          <span class="wave-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span>InterviewLab</span>
+        </a>
+        <span id="topbarCrumb" class="topbar-crumb">Sessão ao vivo / Copiloto</span>
+        <button id="sessionLiveChip" type="button" class="session-live-btn" title="Status da captura de áudio ao vivo (clique para ir ao Copiloto)">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="sessionLiveLabel">Captura parada</span>
+        </button>
+      </div>
+
+      <div class="topbar-right">
+        <div class="seg hide-xs" role="group" aria-label="Modo de navegação">
+          <button id="layoutWorkspaceBtn" type="button" aria-pressed="true" title="Modo Workspace com barra lateral recolhível">Workspace</button>
+          <button id="layoutFocusBtn" type="button" aria-pressed="false" title="Modo Foco com barra inferior compacta">Foco</button>
+        </div>
+
+        <button id="themeToggleBtn" type="button" class="ghost" aria-pressed="true" aria-label="Alternar tema claro ou escuro">
+          <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a7.5 7.5 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span id="themeToggleLabel" class="hide-xs">Claro</span>
+        </button>
+
+        <span id="apiStatus" class="badge">Verificando Ollama...</span>
+        <button id="pipBtn" type="button" class="ghost" title="Janela nativa Picture-in-Picture só com a resposta atual">⧉ Overlay</button>
+        <button id="settingsBtn" type="button" class="ghost" aria-label="Abrir Ajustes">⚙ Ajustes</button>
+      </div>
+    </header>
+
+    <div class="studio-body">
+      <!-- Workspace Mode Expandable/Collapsible Sidebar -->
+      <aside id="workspaceSidebar" class="studio-sidebar no-print" aria-label="Navegação do estúdio">
+        <nav id="workspaceSideNav" aria-label="Módulos do InterviewLab">
+          <div class="side-group-label">Sessão ao vivo</div>
+          <div class="side-nav-list">
+            <a class="side-nav-link" href="#copilot" data-module="copilot" aria-current="page" title="Copiloto de entrevista">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>
+              <span class="side-nav-text">Copiloto</span>
+            </a>
+            <a class="side-nav-link" href="#history" data-module="history" title="Histórico da sessão">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg>
+              <span class="side-nav-text">Histórico da sessão</span>
+            </a>
+          </div>
+
+          <div class="side-group-label">Preparação</div>
+          <div class="side-nav-list">
+            <a class="side-nav-link" href="#opportunities" data-module="opportunities" title="Oportunidades">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8ZM8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>
+              <span class="side-nav-text">Oportunidades</span>
+            </a>
+            <a class="side-nav-link" href="#profile" data-module="profile" title="Perfil profissional">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 20a8 6 0 0 1 16 0"/></svg>
+              <span class="side-nav-text">Perfil profissional</span>
+            </a>
+            <a class="side-nav-link" href="/playbook.html" data-module="playbook" title="Playbook de entrevista">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 1 4 17.5v-12ZM20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 0 2.5-2.5v-12Z"/></svg>
+              <span class="side-nav-text">Playbook</span>
+            </a>
+            <a class="side-nav-link" href="/study.html" data-module="study" title="Centro de estudos">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5-10-5ZM6 11.5v5.5c2 2 10 2 12 0v-5.5"/></svg>
+              <span class="side-nav-text">Centro de estudos</span>
+            </a>
+            <a class="side-nav-link" href="/cv.html" data-module="cv" title="Gerador de CV">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h9l5 5v13H6V3ZM15 3v5h5M9 13h6M9 17h4"/></svg>
+              <span class="side-nav-text">Gerador de CV</span>
+            </a>
+          </div>
+
+          <div class="side-group-label">Preferências</div>
+          <div class="side-nav-list">
+            <a class="side-nav-link" href="#settings" data-module="settings" title="Ajustes e provedores">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h8m4 0h4M4 17h4m4 0h8M12 4h4v6h-4V4ZM8 14h4v6H8v-6Z"/></svg>
+              <span class="side-nav-text">Ajustes</span>
+            </a>
+          </div>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span class="sidebar-footer-text">Local-first · Loopback seguro</span>
+        </div>
+      </aside>
+
+      <!-- Main Studio Stage -->
+      <main id="mainContent" class="studio-main" tabindex="-1">
+
+        <!-- ================================================================
+             MODULE 1 — INTERVIEW COPILOT
+             ================================================================ -->
+        <section id="view-copilot" class="module-view" aria-label="Copiloto de Entrevista">
+          <!-- Opportunity & Mode Context Strip -->
+          <div class="copilot-context-bar studio-card" aria-label="Contexto da oportunidade ativa e modo">
+            <div class="copilot-opp-group">
+              <div class="copilot-opp-select-wrap">
+                <label for="activeOpportunitySelect">Oportunidade ativa</label>
+                <select id="activeOpportunitySelect">
+                  <option value="">Sem oportunidade ativa (modo manual)</option>
+                </select>
+              </div>
+              <div class="copilot-opp-meta">
+                <div class="copilot-opp-badges">
+                  <span id="opportunityStateBadge" class="badge">Sem vaga ativa</span>
+                  <span id="privacyChip" class="badge online">⌂ IA 100% local</span>
+                </div>
+                <span id="copilotActiveOppSummary" class="subtle">Selecione uma oportunidade ou use modo manual</span>
+              </div>
+            </div>
+
+            <div class="copilot-context-actions">
+              <div id="modeBar" class="mode-bar" role="group" aria-label="Modo de uso">
+                <button type="button" data-mode="interview" aria-pressed="true">Entrevista</button>
+                <button type="button" data-mode="meeting" aria-pressed="false">Reunião</button>
+                <button type="button" data-mode="coding" aria-pressed="false">Coding</button>
+              </div>
+              <button id="toggleOpportunityPanelBtn" type="button" class="ghost" aria-expanded="false" aria-controls="opportunityPanel">
+                Gerenciar vagas (<span id="opportunityCount">0</span>)
+              </button>
+            </div>
+          </div>
+
+          <div id="copilotApplyFeedback" class="copilot-apply-feedback" role="status" aria-live="polite" tabindex="-1" hidden>
+            <span id="copilotApplyFeedbackText"></span>
+            <button id="copilotApplyFeedbackDismiss" type="button" class="quiet" aria-label="Fechar aviso">Fechar</button>
+          </div>
+
+          <div id="codingBar" class="coding-bar" hidden>
+            <span id="codingBarText"></span>
+            <button id="endCodingBtn" type="button" class="ghost">End Coding Session</button>
+          </div>
+
+          <!-- Two-Column Live Studio Split -->
+          <div class="copilot-split-grid">
+            <!-- Left Column: Audio Capture + Real-time Transcription -->
+            <div class="copilot-left-col">
+              <section class="studio-card capture-card" aria-labelledby="captureTitle">
+                <div class="card-head">
+                  <div class="capture-title-group">
+                    <h1 id="captureTitle" class="capture-heading">Pronto para começar</h1>
+                    <p class="subtle capture-subtitle">Áudio da aba do navegador · microfone fora da captura · zero envio de vídeo</p>
+                  </div>
+                  <div class="capture-badges">
+                    <span id="liveIndicator" class="badge">Parado</span>
+                    <span id="asrEngineBadge" class="badge mono">ASR local</span>
+                  </div>
+                </div>
+
+                <div id="captureWaveStrip" class="wave-strip" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+
+                <label class="consent">
+                  <input id="consent" type="checkbox" />
+                  <span>Tenho permissão para transcrever esta simulação ou chamada.</span>
+                </label>
+
+                <div class="capture-controls">
+                  <button id="startBtn" type="button" class="primary">▶ Iniciar captura · Entrevista</button>
+                  <button id="stopBtn" type="button" class="danger" disabled>■ Parar</button>
+                </div>
+
+                <p id="captureStats" class="capture-stats mono" role="status" aria-live="polite"></p>
+
+                <details class="capture-guide">
+                  <summary>Como capturar o áudio da chamada no Chrome ou Edge</summary>
+                  <p class="subtle">Selecione a guia do Meet, Teams ou Zoom na janela nativa do navegador e marque <strong>Compartilhar áudio da guia</strong>. Não compartilhe a guia do InterviewLab.</p>
+                </details>
+              </section>
+
+              <section class="studio-card transcript-panel" aria-label="Transcrição em tempo real">
+                <div class="card-head">
+                  <h2>Transcrição</h2>
+                  <span class="subtle mono">Clique ou Tab para usar qualquer fala</span>
+                </div>
+
+                <div id="transcript" class="transcript" aria-live="polite">
+                  <p class="empty">As falas transcritas aparecem aqui. Para praticar sem áudio ao vivo, digite uma pergunta ao lado.</p>
+                </div>
+
+                <div class="transcript-toolbar">
+                  <button id="useRecentBtn" type="button" class="ghost">Usar últimas falas</button>
+                  <button id="editQuestionBtn" type="button" class="ghost" title="Revisar última fala no editor de pergunta sem alterar a transcrição">Corrigir pergunta</button>
+                  <button id="exportBtn" type="button" class="ghost">Exportar TXT</button>
+                  <button id="clearBtn" type="button" class="ghost">Limpar</button>
+                </div>
+              </section>
+            </div>
+
+            <!-- Right Column: Question Detection, Conversation Assist & Suggested Response -->
+            <section class="studio-card copilot-right-col" aria-label="Respostas sugeridas do Copiloto">
+              <div class="card-head">
+                <div class="copilot-head-left">
+                  <h2>Interview Copilot</h2>
+                  <span id="working" class="badge">Aguardando pergunta</span>
+                  <span id="turnCounterBadge" class="badge mono">0 turnos</span>
+                </div>
+                <div class="copilot-head-right">
+                  <span id="copilotAssistStatusBadge" class="badge accent" title="Conversation Assist (frases-ponte locais em inglês)">Key Phrases ativo</span>
+                  <div class="font-quick-group" role="group" aria-label="Tamanho da leitura">
+                    <button id="spokenDecBtn" type="button" class="ghost" aria-label="Diminuir fonte da resposta">A−</button>
+                    <button id="spokenIncBtn" type="button" class="ghost" aria-label="Aumentar fonte da resposta">A+</button>
+                  </div>
+                  <button id="expandAnswerBtn" type="button" class="ghost" aria-label="Expandir painel de respostas" aria-pressed="false">⛶</button>
+                </div>
+              </div>
+
+              <div id="answers" class="answers" aria-live="polite" tabindex="0" aria-label="Respostas da sessão">
+                <div class="welcome">
+                  <span class="welcome-mark" aria-hidden="true">✦</span>
+                  <h2>Treine sua próxima resposta</h2>
+                  <p>Pergunta detectada, frase-ponte opcional, fala sugerida e origem permanecem visualmente conectadas. Configure seu perfil ou vaga para personalizar o contexto.</p>
+                </div>
+              </div>
+
+              <form id="askForm" class="ask-form">
+                <label for="question">Pergunta para praticar</label>
+                <textarea id="question" rows="2" maxlength="3000" placeholder="Ex.: What are SOLID principles? / Why should we hire you?"></textarea>
+                <div class="send-row">
+                  <span class="subtle mono">Ctrl + Enter para gerar</span>
+                  <div class="actions">
+                    <button id="cancelAskBtn" class="ghost" type="button" hidden>Cancelar</button>
+                    <button id="askBtn" class="primary" type="submit">Gerar resposta →</button>
+                  </div>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <!-- Collapsible Studio Reading & Telemetry Bar -->
+          <details class="studio-diag studio-card">
+            <summary>
+              <span>Controles de leitura, Conversation Assist e telemetria numérica</span>
+              <span class="mono subtle">ASR → agrupamento → roteamento → validação → UI</span>
+            </summary>
+            <div class="studio-diag-body">
+              <div class="studio-diag-controls">
+                <label for="spokenSizeRange">
+                  <span>Tamanho da resposta (<strong id="spokenSizeLabel" class="mono">18px</strong>)</span>
+                  <input id="spokenSizeRange" type="range" min="15" max="32" value="18" />
+                </label>
+                <label for="splitWidthRange">
+                  <span>Proporção colunas (<strong id="splitWidthLabel" class="mono">44% / 56%</strong>)</span>
+                  <input id="splitWidthRange" type="range" min="35" max="60" value="44" />
+                </label>
+                <label class="inline-check diag-assist-check">
+                  <input id="copilotAssistQuickToggle" type="checkbox" checked />
+                  <span>Exibir Key Phrases (Conversation Assist) enquanto a resposta carrega</span>
+                </label>
+              </div>
+              <div class="telemetry-strip" aria-label="Métricas numéricas da sessão">
+                <span class="pill mono">ASR: <strong id="copilotTelemetryAsr">Pronto</strong></span>
+                <span class="pill mono">Última latência: <strong id="copilotTelemetryLatency">—</strong></span>
+                <span class="pill mono">Sessão: <strong id="copilotTelemetryTurns">0 respostas</strong></span>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- ================================================================
+             MODULE 2 — SESSION HISTORY
+             ================================================================ -->
+        <section id="view-history" class="module-view" aria-labelledby="historyHeading" hidden>
+          <div class="module-head">
+            <div>
+              <h1 id="historyHeading">Histórico da sessão</h1>
+              <p class="module-sub">Registro cronológico volátil desta aba · zero persistência silenciosa em disco de transcrições ou respostas sensíveis.</p>
+            </div>
+            <div class="module-actions">
+              <span class="badge online">Memória volátil da aba</span>
+              <button id="historyExportBtn" type="button" class="primary">Exportar TXT</button>
+              <button id="historyClearBtn" type="button" class="danger">Limpar sessão</button>
+            </div>
+          </div>
+
+          <div id="historyActiveCaptureNotice" class="callout info" hidden>
+            Captura de áudio ativa em segundo plano — a limpeza está temporariamente bloqueada para proteger a sessão em andamento.
+          </div>
+
+          <div class="kpi-grid" aria-label="Resumo da sessão atual">
+            <div class="kpi-card">
+              <span class="kpi-label">Turnos de resposta</span>
+              <span id="histKpiTurns" class="kpi-value">0</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Falas transcritas</span>
+              <span id="histKpiLines" class="kpi-value">0</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Respostas preparadas</span>
+              <span id="histKpiPrepared" class="kpi-value">0</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Incompletas / Guardadas</span>
+              <span id="histKpiAttention" class="kpi-value">0</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Latência média (1º token)</span>
+              <span id="histKpiLatency" class="kpi-value">—</span>
+            </div>
+          </div>
+
+          <div class="studio-card">
+            <div class="history-filter-bar">
+              <input id="historySearchInput" type="search" maxlength="120" placeholder="Filtrar por pergunta, resposta ou provedor..." aria-label="Filtrar histórico da sessão" />
+              <div class="seg" role="group" aria-label="Filtrar origem da resposta">
+                <button type="button" data-history-filter="all" aria-pressed="true">Todos</button>
+                <button type="button" data-history-filter="prepared" aria-pressed="false">Preparadas</button>
+                <button type="button" data-history-filter="local" aria-pressed="false">IA Local</button>
+                <button type="button" data-history-filter="cloud" aria-pressed="false">Nuvem / Fallback</button>
+                <button type="button" data-history-filter="attention" aria-pressed="false">Atenção</button>
+              </div>
+              <button id="historyToggleTranscriptBtn" type="button" class="ghost" aria-pressed="false">Ver transcrição completa</button>
+            </div>
+
+            <div id="historyEmptyState" class="empty-state-box" role="status">
+              <h3>Nenhum turno registrado nesta sessão ainda</h3>
+              <p>As perguntas detectadas, respostas sugeridas, provedores e tempos aparecem aqui em ordem cronológica durante a sessão.</p>
+              <a class="btn-link primary" href="#copilot" data-module="copilot">Ir para o Copiloto</a>
+            </div>
+
+            <div id="historyTableWrap" class="table-wrap" hidden>
+              <table class="studio-table">
+                <thead>
+                  <tr>
+                    <th>Horário</th>
+                    <th>Pergunta e resposta sugerida</th>
+                    <th>Provedor / Rota</th>
+                    <th>Tempo</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <section id="historyTranscriptSection" class="studio-card" aria-label="Transcrição cronológica da sessão" hidden>
+            <div class="card-head">
+              <h2>Transcrição cronológica bruta</h2>
+              <span class="badge">Somente nesta aba</span>
+            </div>
+            <div id="historyTranscriptList" class="hist-transcript-list"></div>
+          </section>
+        </section>
+
+        <!-- ================================================================
+             MODULE 3 — OPPORTUNITIES
+             ================================================================ -->
+        <section id="view-opportunities" class="module-view" aria-labelledby="opportunitiesHeading" hidden>
+          <div class="module-head">
+            <div>
+              <h1 id="opportunitiesHeading">Oportunidades</h1>
+              <p class="module-sub">Salve suas vagas neste navegador. Cada vaga mantém descrição, notas e personalizações isoladas.</p>
+            </div>
+            <div class="module-actions">
+              <span id="opportunityTotalBadge" class="badge mono">0 ativa(s) · 0 total</span>
+              <button id="oppImportJsonBtn" type="button" class="ghost">Importar pacote (.json)</button>
+            </div>
+          </div>
+
+          <div id="opportunityConfirmBar" class="opportunity-confirm" role="alert" hidden>
+            <p id="opportunityConfirmMessage"></p>
+            <div class="opportunity-confirm-actions">
+              <button id="opportunityConfirmAcceptBtn" type="button" class="danger">Confirmar</button>
+              <button id="opportunityConfirmCancelBtn" type="button" class="ghost">Cancelar</button>
+            </div>
+          </div>
+
+          <section id="opportunityPanel" class="opportunity-panel studio-card" aria-label="Gerenciador de oportunidades">
+            <div class="opportunity-grid">
+              <div class="opportunity-list-col">
+                <div class="opportunity-filters">
+                  <label for="opportunitySearch">Buscar vagas salvas
+                    <input id="opportunitySearch" type="search" maxlength="120" placeholder="Empresa, cargo, etapa ou tecnologia…" />
+                  </label>
+                  <label class="inline-check">
+                    <input id="showArchivedOpportunities" type="checkbox" />
+                    <span>Mostrar arquivadas</span>
+                  </label>
+                </div>
+
+                <p id="opportunityFeedback" class="opportunity-feedback" role="status" aria-live="polite" hidden></p>
+
+                <p id="opportunityEmptyState" class="opportunity-empty" role="status">
+                  Nenhuma oportunidade cadastrada neste navegador. Preencha empresa e cargo ao lado para começar.
+                </p>
+
+                <div id="opportunityList" class="opportunity-list" role="list" aria-label="Oportunidades salvas"></div>
+              </div>
+
+              <form id="opportunityForm" class="opportunity-form" autocomplete="off" novalidate>
+                <div class="opportunity-form-head">
+                  <h2 id="opportunityFormTitle">Nova oportunidade</h2>
+                  <span id="opportunityFormState" class="badge">Nova</span>
+                </div>
+
+                <div class="opp-form-group">
+                  <div class="opportunity-fields-identity">
+                    <label for="oppCompany">Empresa *
+                      <input id="oppCompany" type="text" maxlength="120" required placeholder="Ex.: Northstar Tech" />
+                    </label>
+                    <label for="oppTitle">Cargo *
+                      <input id="oppTitle" type="text" maxlength="120" required placeholder="Ex.: Senior Backend Engineer — Plataforma" />
+                    </label>
+                  </div>
+
+                  <div class="opportunity-fields-row">
+                    <label for="oppSeniority">Senioridade
+                      <select id="oppSeniority">
+                        <option value="">Não informada</option>
+                        <option value="Junior">Junior</option>
+                        <option value="Mid / Pleno">Mid / Pleno</option>
+                        <option value="Senior">Senior</option>
+                        <option value="Staff / Principal">Staff / Principal</option>
+                        <option value="Lead / Manager">Lead / Manager</option>
+                      </select>
+                    </label>
+                    <label for="oppWorkModel">Modalidade
+                      <select id="oppWorkModel">
+                        <option value="">Não informada</option>
+                        <option value="Remote">Remoto</option>
+                        <option value="Hybrid">Híbrido</option>
+                        <option value="On-site">Presencial</option>
+                      </select>
+                    </label>
+                    <label for="oppLanguage">Idioma
+                      <select id="oppLanguage">
+                        <option value="">Não informado</option>
+                        <option value="en">Inglês (EN)</option>
+                        <option value="pt">Português (PT)</option>
+                        <option value="es">Espanhol (ES)</option>
+                      </select>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="opp-form-group">
+                  <label for="oppUrl">Link da vaga
+                    <input id="oppUrl" type="url" maxlength="500" placeholder="https://empresa.exemplo/vagas/123" />
+                    <span class="field-hint">Opcional · salvo apenas como referência local (sem acesso externo).</span>
+                  </label>
+
+                  <label for="oppDescription">
+                    <span class="field-label-row">
+                      <span>Descrição da vaga</span>
+                      <small id="oppDescriptionCounter" class="mono subtle">0 / 8000</small>
+                    </span>
+                    <textarea id="oppDescription" rows="5" maxlength="8000" placeholder="Cole os requisitos e responsabilidades da vaga."></textarea>
+                  </label>
+                </div>
+
+                <div class="opp-form-group">
+                  <label for="oppNotes">
+                    <span class="field-label-row">
+                      <span>Notas da entrevista</span>
+                      <small id="oppNotesCounter" class="mono subtle">0 / 2000</small>
+                    </span>
+                    <textarea id="oppNotes" rows="3" maxlength="2000" placeholder="Etapa atual, recrutador, faixa salarial ou pontos para priorizar."></textarea>
+                  </label>
+                  <p class="field-hint opp-isolation-note">Dados salvos só neste navegador. Requisitos orientam a preparação e nunca viram prova de experiência pessoal.</p>
+                </div>
+
+                <div class="opportunity-form-actions">
+                  <div class="opportunity-form-actions-primary">
+                    <button id="saveAndActivateOpportunityBtn" type="button" class="primary">Salvar e usar como ativa</button>
+                    <button id="saveOpportunityBtn" type="submit" class="soft">Salvar oportunidade</button>
+                  </div>
+                  <button id="newOpportunityBtn" type="button" class="ghost">Limpar</button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </section>
+
+        <!-- ================================================================
+             MODULE 4 — PROFESSIONAL PROFILE
+             ================================================================ -->
+        <section id="view-profile" class="module-view" aria-labelledby="profileHeading" hidden>
+          <div class="module-head">
+            <div>
+              <h1 id="profileHeading">Perfil profissional</h1>
+              <p class="module-sub">Visão estruturada dos fatos verificados do perfil local, separada explicitamente dos rascunhos temporários da sessão.</p>
+            </div>
+            <div class="module-actions">
+              <span id="profileDataStateBadge" class="badge">Verificando perfil...</span>
+              <button id="profileLoadConfiguredBtn" type="button" class="soft">Carregar preparo na sessão</button>
+              <button id="profileImportJsonBtn" type="button" class="ghost">Importar JSON</button>
+              <button id="profileRefreshBtn" type="button" class="ghost">Atualizar</button>
+            </div>
+          </div>
+
+          <div id="profileGenericNotice" class="callout info">
+            <strong>Modo genérico ativo:</strong> Este ambiente iniciou sem dataset privado pessoal. Para visualizar experiências, formação e projetos estruturados aqui e no Gerador de CV, configure seu dataset privado local fora do Git ou importe um pacote de preparação <code>.json</code> para a sessão atual.
+          </div>
+
+          <div class="profile-grid">
+            <section class="studio-card" aria-label="Resumo profissional">
+              <div class="card-head">
+                <h2>Resumo profissional</h2>
+                <span class="badge">Fonte factual</span>
+              </div>
+              <div id="profileSummaryContent" class="profile-section-body"></div>
+            </section>
+
+            <section class="studio-card" aria-label="Engenharia assistida por IA">
+              <div class="card-head">
+                <h2>Engenharia assistida por IA</h2>
+                <span class="badge accent">Fluxos verificados</span>
+              </div>
+              <div id="profileAiEngineeringContent" class="profile-section-body"></div>
+            </section>
+
+            <section class="studio-card profile-span-full" aria-label="Experiência profissional">
+              <div class="card-head">
+                <h2>Experiência profissional</h2>
+                <span class="badge online">Somente fatos confirmados</span>
+              </div>
+              <div id="profileExperienceContent" class="profile-section-body"></div>
+            </section>
+
+            <section class="studio-card" aria-label="Tecnologias e competências">
+              <div class="card-head">
+                <h2>Tecnologias e competências</h2>
+                <span class="badge">Produção vs. estudo</span>
+              </div>
+              <div id="profileSkillsContent" class="profile-section-body"></div>
+            </section>
+
+            <section class="studio-card" aria-label="Projetos e estudos de caso">
+              <div class="card-head">
+                <h2>Projetos e estudos de caso</h2>
+                <span class="badge">Evidências práticas</span>
+              </div>
+              <div id="profileProjectsContent" class="profile-section-body"></div>
+            </section>
+
+            <section class="studio-card" aria-label="Formação acadêmica">
+              <div class="card-head">
+                <h2>Formação acadêmica</h2>
+                <span class="badge">Educação</span>
+              </div>
+              <div id="profileEducationContent" class="profile-section-body"></div>
+            </section>
+
+            <section class="studio-card" aria-label="Disponibilidade e contexto pessoal">
+              <div class="card-head">
+                <h2>Disponibilidade e fronteiras factuais</h2>
+                <span class="badge error">V1-RF-029 planejado</span>
+              </div>
+              <div id="profileAvailabilityContent" class="profile-section-body"></div>
+              <div class="callout warn profile-rf029-note">
+                <strong>Nota de transparência (V1-RF-029):</strong> Hoje a disponibilidade utiliza exclusivamente texto estático verificado no playbook/ajustes locais. Janelas temporárias com vigência por data e expiração automática (férias/PTO date-aware) permanecem rastreadas separadamente em <code>V1-RF-029</code> e não estão ativas nesta versão.
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             MODULE 5 — PLAYBOOK
+             ================================================================ -->
+        <section id="view-playbook" class="module-view" aria-labelledby="playbookHeading" hidden>
+          <div id="playbookApp" class="playbook-workspace">
+            <div class="module-head">
+              <div>
+                <h1 id="playbookHeading">Playbook de entrevista</h1>
+                <p class="module-sub">Base reutilizável imutável + notas de preparação isoladas por oportunidade, distinguindo fatos pessoais, temas técnicos e ajustes da vaga.</p>
+              </div>
+              <div id="playbookStats" class="module-actions" role="status">Carregando playbook local…</div>
+            </div>
+
+            <section class="studio-card playbook-opportunity-card" aria-label="Escopo de oportunidade do playbook">
+              <div class="playbook-opp-bar">
+                <div class="playbook-opp-field">
+                  <label for="playbookOpportunitySelect">Oportunidade em preparação</label>
+                  <select id="playbookOpportunitySelect">
+                    <option value="">Sem oportunidade (base reutilizável)</option>
+                  </select>
+                </div>
+                <span id="playbookOpportunityState" class="badge">Base reutilizável</span>
+              </div>
+              <p id="playbookOpportunityHint" class="subtle" role="status"></p>
+              <p class="subtle playbook-guard-note">Notas personalizadas ficam isoladas por vaga (<code>interviewLab.playbookOverrides.v1</code>) como material de preparação — nunca alteram outras oportunidades nem são tratadas como fato pessoal confirmado.</p>
+              <p id="playbookStorageWarning" class="playbook-feedback error" role="alert" hidden></p>
+            </section>
+
+            <div id="playbookConfirmBar" class="playbook-confirm" role="alertdialog" aria-labelledby="playbookConfirmMessage" hidden>
+              <p id="playbookConfirmMessage"></p>
+              <div class="playbook-confirm-actions">
+                <button id="playbookConfirmAccept" type="button" class="danger">Confirmar</button>
+                <button id="playbookConfirmCancel" type="button" class="ghost">Cancelar</button>
+              </div>
+            </div>
+
+            <div class="playbook-split-grid">
+              <aside class="studio-card playbook-sidebar-card" aria-label="Filtros e lista do playbook">
+                <div class="playbook-filters-stack">
+                  <label for="playbookSearch">Buscar pergunta, resposta ou conceito
+                    <input type="search" id="playbookSearch" maxlength="120" placeholder="Ex.: SQL, liderança, async, architecture…" disabled />
+                  </label>
+                  <div class="opportunity-fields-row">
+                    <label for="playbookCategory">Categoria
+                      <select id="playbookCategory" disabled><option value="">Todas as categorias</option></select>
+                    </label>
+                    <label for="playbookKindFilter">Tipo de preparação
+                      <select id="playbookKindFilter" disabled>
+                        <option value="">Todos os tipos</option>
+                        <option value="personal">Perguntas pessoais</option>
+                        <option value="technical">Temas técnicos</option>
+                        <option value="behavioral">Comportamental &amp; liderança</option>
+                      </select>
+                    </label>
+                  </div>
+                  <label class="inline-check">
+                    <input type="checkbox" id="playbookOnlyCustomized" disabled />
+                    <span>Apenas entradas personalizadas nesta vaga</span>
+                  </label>
+                  <p id="playbookCount" class="subtle mono" role="status" aria-live="polite"></p>
+                </div>
+
+                <nav id="playbookList" class="playbook-list" aria-label="Entradas do playbook"></nav>
+                <p id="playbookNoResults" class="playbook-empty" role="status" hidden>Nenhuma entrada encontrada. Ajuste a busca, categoria ou desmarque o filtro de personalizadas.</p>
+              </aside>
+
+              <section class="playbook-detail-col" aria-label="Conteúdo da entrada selecionada">
+                <p id="playbookUnavailable" class="playbook-empty error" role="alert" hidden>Playbook indisponível.</p>
+                <div id="playbookEmptySource" class="studio-card playbook-empty" role="status" hidden>
+                  <h2>Nenhuma entrada de playbook disponível</h2>
+                  <p>No modo genérico padrão, o InterviewLab não carrega dados pessoais. Configure um dataset privado local ou revise suas respostas gerais nos Ajustes.</p>
+                </div>
+                <div id="playbookDetailPlaceholder" class="studio-card playbook-empty" hidden>
+                  <h2>Selecione uma entrada ao lado</h2>
+                  <p>Escolha uma pergunta pessoal, comportamental ou técnica na lista para inspecionar a resposta-base, follow-ups e criar notas específicas para a vaga selecionada.</p>
+                </div>
+
+                <article id="playbookDetailBody" class="studio-card playbook-detail-card" hidden>
+                  <div class="card-head">
+                    <p id="playbookDetailMeta" class="meta"></p>
+                    <span id="playbookDetailBadge" class="badge"></span>
+                  </div>
+                  <h2 id="playbookDetailTitle" tabindex="-1" lang="en" class="playbook-entry-heading"></h2>
+                  <p id="playbookFeedback" class="playbook-feedback" role="status" aria-live="polite" hidden></p>
+
+                  <div id="playbookCustomBlock" class="playbook-custom" hidden>
+                    <h3 id="playbookCustomLabel"></h3>
+                    <p id="playbookCustomAnswer" class="spoken playbook-text" lang="en"></p>
+                    <p id="playbookCustomUpdated" class="origin mono"></p>
+                  </div>
+                  <p id="playbookBaseChanged" class="playbook-feedback error" hidden>O conteúdo original foi atualizado depois desta personalização. Revise se o ajuste ainda faz sentido.</p>
+
+                  <details id="playbookBaseWrap" class="playbook-base" open>
+                    <summary id="playbookBaseSummary">Conteúdo original (base reutilizável)</summary>
+                    <p id="playbookBaseAnswer" class="spoken playbook-text" lang="en"></p>
+                  </details>
+
+                  <div class="playbook-actions">
+                    <button id="playbookEditBtn" type="button" class="primary">Personalizar para esta vaga</button>
+                    <button id="playbookRestoreBtn" type="button" class="ghost" hidden>Restaurar original</button>
+                  </div>
+                  <p id="playbookEditHint" class="subtle" hidden></p>
+
+                  <form id="playbookEditor" class="playbook-editor" hidden>
+                    <label id="playbookEditorLabel" for="playbookEditorText">Texto personalizado</label>
+                    <textarea id="playbookEditorText" rows="8" maxlength="6000" lang="en" aria-describedby="playbookEditorCount playbookEditorHelp"></textarea>
+                    <p id="playbookEditorHelp" class="subtle">Registre somente fatos que você sustenta. Requisitos da vaga não viram experiência pessoal. Ctrl + Enter salva; Esc cancela.</p>
+                    <p class="playbook-editor-status">
+                      <span id="playbookEditorCount" class="subtle mono"></span>
+                      <span id="playbookEditorState" class="badge error" hidden>Não salvo</span>
+                    </p>
+                    <div class="playbook-actions">
+                      <button id="playbookSaveBtn" type="submit" class="primary">Salvar para esta vaga</button>
+                      <button id="playbookCancelBtn" type="button" class="ghost">Cancelar</button>
+                    </div>
+                  </form>
+
+                  <details id="playbookQuestionsBlock" class="playbook-extra-details" hidden>
+                    <summary>Variações da pergunta</summary>
+                    <ul id="playbookDetailQuestions"></ul>
+                  </details>
+                  <details id="playbookFollowBlock" class="playbook-extra-details" hidden>
+                    <summary>Perguntas complementares para praticar</summary>
+                    <ul id="playbookFollow"></ul>
+                  </details>
+                  <p id="playbookProvenance" class="origin"></p>
+                </article>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             MODULE 6 — STUDY CENTER
+             ================================================================ -->
+        <section id="view-study" class="module-view" aria-labelledby="studyHeading" hidden>
+          <div class="module-head">
+            <div>
+              <h1 id="studyHeading">Centro de estudos</h1>
+              <p class="module-sub">Prática ativa de arquitetura, tópicos técnicos, diagramas e entrevistas de código — responda em voz alta antes de revelar o modelo.</p>
+            </div>
+            <div id="study_stats" class="module-actions" role="status">Carregando material local…</div>
+          </div>
+
+          <div id="study_areaTabs" class="seg study-area-bar" role="group" aria-label="Áreas de estudo">
+            <button type="button" data-study-area="all" aria-pressed="true">Todos os temas</button>
+            <button type="button" data-study-area="guided" aria-pressed="false">Explicações guiadas</button>
+            <button type="button" data-study-area="architecture" aria-pressed="false">Arquitetura &amp; Sistemas</button>
+            <button type="button" data-study-area="diagrams" aria-pressed="false">Diagramas</button>
+            <button type="button" data-study-area="coding" aria-pressed="false">Coding &amp; Técnico</button>
+            <button type="button" data-study-area="behavioral" aria-pressed="false">Liderança &amp; Pessoal</button>
+          </div>
+
+          <details class="studio-card study-profile-details">
+            <summary>Conexão com o perfil configurado e pontos a confirmar antes de falar</summary>
+            <div id="study_profile" class="study-profile-body"></div>
+          </details>
+
+          <div class="playbook-split-grid">
+            <aside class="studio-card study-filters-card" aria-label="Filtros do centro de estudos">
+              <div class="playbook-filters-stack">
+                <h2>O que vamos praticar?</h2>
+                <label for="study_search">Buscar pergunta ou conceito
+                  <input type="search" id="study_search" placeholder="Ex.: async, SOLID, SQL, Clean Architecture…" />
+                </label>
+                <label for="study_category">Tema
+                  <select id="study_category"><option value="">Todos os temas</option></select>
+                </label>
+                <label class="inline-check">
+                  <input type="checkbox" id="study_priority" checked />
+                  <span>Apenas temas com explicação guiada</span>
+                </label>
+                <div class="study-action-buttons">
+                  <button id="study_random" type="button" class="primary">Sortear pergunta</button>
+                  <button id="study_showAll" type="button" class="ghost">Limpar filtros</button>
+                </div>
+                <p id="study_count" class="subtle mono" role="status" aria-live="polite"></p>
+                <p class="subtle">Pratique em inglês em voz alta, mencione um trade-off concreto e só depois abra a resposta de referência.</p>
+              </div>
+            </aside>
+
+            <section class="study-content-col" aria-label="Lições e cartões de estudo">
+              <p id="study_error" class="callout err" role="alert" hidden></p>
+              <div id="study_cards" class="study-cards-stack"></div>
+              <div id="study_empty" class="studio-card playbook-empty" hidden></div>
+
+              <details class="studio-card study-diagram-ref" open>
+                <summary>Diagrama de referência: Clean Architecture &amp; Regra de Dependência</summary>
+                <p class="subtle">Referência visual interativa para explicar separação entre Presentation, Application, Domain e Infrastructure durante entrevistas técnicas.</p>
+                <div id="study_architectureShowcase"></div>
+              </details>
+            </section>
+          </div>
+
+          <div class="profile-grid">
+            <section class="studio-card">
+              <div class="card-head"><h2>Roteiro de prática ativa</h2></div>
+              <ol id="study_sessions" class="study-ordered-list"></ol>
+            </section>
+            <section class="studio-card">
+              <div class="card-head"><h2>Fontes técnicas e origem</h2></div>
+              <ul id="study_references" class="study-bullet-list"></ul>
+              <h3 class="study-subhead">Material de origem</h3>
+              <ul id="study_sources" class="study-bullet-list subtle"></ul>
+            </section>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             MODULE 7 — CV BUILDER
+             ================================================================ -->
+        <section id="view-cv" class="module-view" aria-labelledby="cvHeading" hidden>
+          <div class="module-head no-print">
+            <div>
+              <h1 id="cvHeading">Gerador de CV estratégico</h1>
+              <p class="module-sub">Alinhamento determinístico à oportunidade usando exclusivamente fatos confirmados, gate factual rigoroso e exportação PDF ATS de coluna única.</p>
+            </div>
+            <div class="module-actions">
+              <span class="badge online">Camada textual ATS · 100% local</span>
+            </div>
+          </div>
+
+          <div class="cv-studio-grid">
+            <aside class="studio-card cv-builder-pane no-print" aria-label="Configuração e validação do CV">
+              <div id="cvProfileStatus" class="status-banner loading" role="status" aria-live="polite" aria-busy="true">
+                <span class="status-spinner" aria-hidden="true"></span>
+                <div class="status-copy">
+                  <strong id="cvProfileStatusTitle">Carregando perfil factual...</strong>
+                  <p id="cvProfileStatusMessage">Buscando os dados confirmados para habilitar a geração de CV.</p>
+                </div>
+                <button id="retryProfile" type="button" class="ghost" hidden>Tentar novamente</button>
+              </div>
+
+              <div class="cv-form-stack">
+                <label for="cvOpportunitySelect">Selecionar oportunidade salva (opcional)
+                  <select id="cvOpportunitySelect">
+                    <option value="">Selecionar vaga salva...</option>
+                  </select>
+                </label>
+
+                <label for="targetTitle">Título desejado no CV
+                  <input id="targetTitle" type="text" maxlength="100" placeholder="Ex.: Senior Backend .NET Engineer" />
+                </label>
+
+                <label for="jobDescription">Descrição da vaga
+                  <textarea id="jobDescription" rows="9" maxlength="20000" placeholder="Cole aqui a descrição completa da vaga..."></textarea>
+                </label>
+
+                <div class="button-row">
+                  <button id="useCurrentJob" type="button" class="ghost">Usar vaga ativa / Ajustes</button>
+                  <label class="file-button ghost">
+                    <span>Importar TXT / MD</span>
+                    <input id="jobFile" type="file" accept=".txt,.md,text/plain,text/markdown" />
+                  </label>
+                </div>
+
+                <div class="cv-primary-actions">
+                  <button id="generateCv" class="primary" type="button" disabled>Gerar CV alinhado</button>
+                  <button id="refineCvAi" class="soft" type="button" disabled>Refinar resumo com IA local (opcional)</button>
+                </div>
+
+                <p id="generationStatus" class="status-message" role="status" aria-live="polite"></p>
+              </div>
+
+              <section class="audit" aria-live="polite">
+                <h2>Análise estratégica e gate factual</h2>
+                <p id="jobFocus" class="callout info" hidden>Foco identificado na descrição: testes e qualidade de software.</p>
+                <div><strong>Posicionamento estratégico</strong><div id="alignmentSummary" class="evidence-list muted">Gere o CV para visualizar o posicionamento estratégico e adaptações aplicadas.</div></div>
+                <div><strong>Validação factual e estrutural</strong><div id="qualityGate" class="evidence-list muted">Nenhuma validação executada ainda.</div></div>
+                <div><strong>Requisitos obrigatórios com evidência direta</strong><div id="requiredEvidence" class="evidence-list muted">Gere o CV para analisar a vaga.</div></div>
+                <div><strong>Outros requisitos com evidência direta</strong><div id="otherEvidence" class="evidence-list muted">Nenhuma análise ainda.</div></div>
+                <div><strong>Experiência transferível ou parcial</strong><div id="transferableEvidence" class="evidence-list muted">Nenhuma correspondência parcial detectada.</div></div>
+                <div><strong>Declarados ou estudados — exigem contexto</strong><div id="declaredEvidence" class="evidence-list muted">Nenhuma análise ainda.</div></div>
+                <div><strong>Lacunas da vaga (não bloqueiam exportação)</strong><div id="missingEvidence" class="evidence-list muted">Nenhuma lacuna reconhecida.</div></div>
+                <div><strong>Experiências históricas recuperadas</strong><div id="recoveredExperiences" class="evidence-list muted">Nenhuma experiência histórica selecionada.</div></div>
+                <div><strong>Divergências resolvidas ou pendentes</strong><div id="profileConflicts" class="evidence-list muted">Nenhuma divergência detectada.</div></div>
+                <div class="confirmations"><strong>Afirmações que só entram com sua confirmação</strong><div id="confirmationCandidates" class="confirmation-list"></div></div>
+              </section>
+
+              <div class="button-row actions">
+                <button id="editCv" type="button" class="ghost" disabled>Editar texto</button>
+                <button id="printCv" class="primary" type="button" disabled>Baixar PDF ATS</button>
+              </div>
+              <p id="exportStatus" class="export-status" role="status" aria-live="polite"></p>
+            </aside>
+
+            <section class="cv-preview-stage" aria-label="Prévia do documento ATS">
+              <div id="emptyPreview" class="studio-card empty-preview no-print" aria-busy="true">
+                <span class="welcome-mark" aria-hidden="true">✦</span>
+                <h2 id="emptyPreviewTitle">Carregando perfil factual...</h2>
+                <p id="emptyPreviewMessage">Buscando os dados confirmados para montar e alinhar seu CV.</p>
+                <button id="emptyRetryProfile" type="button" class="ghost" hidden>Tentar novamente</button>
+              </div>
+              <article id="cvPreview" class="cv-document" hidden aria-label="Prévia do currículo"></article>
+            </section>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             MODULE 8 — SETTINGS
+             ================================================================ -->
+        <section id="view-settings" class="module-view" aria-labelledby="settingsHeading" hidden>
+          <div class="module-head">
+            <div>
+              <h1 id="settingsHeading">Ajustes</h1>
+              <p class="module-sub">Prepare o contexto da entrevista, personalize a leitura e gerencie privacidade e controles avançados.</p>
+            </div>
+            <div class="module-actions">
+              <button id="closeSettings" type="button" class="ghost">← Voltar</button>
+            </div>
+          </div>
+
+          <form id="settingsForm" class="settings-grid" autocomplete="off">
+            <!-- 1. Interview Preparation (Primary Workflow) -->
+            <section class="studio-card settings-span-full settings-prep-card" aria-labelledby="secPrepHeading">
+              <div class="card-head">
+                <div>
+                  <h2 id="secPrepHeading">Preparação da entrevista</h2>
+                  <p class="subtle">Siga a ordem de preparo desta sessão. Ao recarregar a aba, a preparação é limpa para evitar mistura entre vagas.</p>
+                </div>
+              </div>
+
+              <!-- Step 1: Identify active opportunity -->
+              <div class="settings-step settings-opp-strip">
+                <div class="settings-opp-strip-info">
+                  <span class="settings-step-tag" aria-hidden="true">1</span>
+                  <div class="settings-opp-strip-copy">
+                    <div class="settings-opp-strip-head">
+                      <strong>Vaga ativa</strong>
+                      <span id="settingsOpportunityBadge" class="badge">Sem vaga ativa</span>
+                    </div>
+                    <p id="settingsOpportunityHint" class="subtle" role="status">Nenhuma vaga ativa. Selecione uma vaga salva ou cole a descrição abaixo.</p>
+                  </div>
+                </div>
+                <div class="button-row">
+                  <button id="openOpportunitiesFromSettings" type="button" class="ghost">Gerenciar vagas</button>
+                  <button id="saveJobAsOpportunityBtn" type="button" class="quiet">Salvar descrição como vaga</button>
+                </div>
+              </div>
+
+              <!-- Step 2: Choose / download or import a preparation package -->
+              <div class="settings-step settings-package-step">
+                <div class="settings-step-head">
+                  <span class="settings-step-tag" aria-hidden="true">2</span>
+                  <div>
+                    <strong>Pacote de preparação</strong>
+                    <p class="field-hint">Baixe um modelo pronto ou importe um arquivo <code>.json</code> para preencher os campos abaixo.</p>
+                  </div>
+                </div>
+
+                <div class="settings-package-grid">
+                  <div id="profileDownloads" class="package-picker-group">
+                    <label for="profilePackageSelect">Pacotes disponíveis
+                      <div class="package-picker-row">
+                        <select id="profilePackageSelect">
+                          <option value="">Nenhum pacote disponível</option>
+                        </select>
+                        <a id="profileDownloadLink" class="btn-link-secondary" href="#" download aria-disabled="true">Baixar pacote</a>
+                      </div>
+                    </label>
+                    <span class="field-hint">Salva uma cópia local do arquivo selecionado.</span>
+                  </div>
+
+                  <div class="package-import-group">
+                    <span class="package-group-label">Carregar na sessão</span>
+                    <div class="button-row">
+                      <label class="file-button soft" for="profileFile">
+                        <span>Importar arquivo</span>
+                        <input id="profileFile" type="file" accept=".json,.interviewlab.json,application/json" />
+                      </label>
+                      <button id="loadConfiguredProfile" type="button" class="quiet" title="Preenche apenas os campos vazios com o perfil configurado">Preencher vazios</button>
+                      <button id="loadFullstackProfile" type="button" class="quiet" title="Carrega o pacote privado padrão configurado no servidor">Perfil padrão</button>
+                    </div>
+                    <span class="field-hint">Preenche os campos de revisão sem aplicar ainda no Copiloto.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Apply bar: package name + Ready state + Apply CTA together above the fold -->
+              <div id="settingsApplyBar" class="settings-apply-bar">
+                <div class="settings-apply-summary">
+                  <div class="settings-apply-meta">
+                    <span id="settingsApplyBadge" class="badge online" hidden>Pronto para aplicar</span>
+                    <strong id="settingsPackageName" class="settings-package-name" hidden></strong>
+                  </div>
+                  <p id="profileStatus" class="settings-profile-status" role="status" aria-live="polite">Escolha ou importe um pacote, revise os campos abaixo e aplique para usar no Copiloto.</p>
+                  <p id="settingsStatus" class="settings-error-status" role="status" aria-live="polite" hidden></p>
+                </div>
+                <div class="settings-apply-actions">
+                  <button id="clearSettings" type="button" class="ghost">Limpar preparação</button>
+                  <button id="saveSettings" type="submit" class="primary">Aplicar ajustes</button>
+                </div>
+              </div>
+
+              <!-- Step 3: Review preparation fields -->
+              <div class="settings-step settings-review-step">
+                <div class="settings-step-head">
+                  <span class="settings-step-tag" aria-hidden="true">3</span>
+                  <div>
+                    <strong>Revisar campos da sessão</strong>
+                    <p class="field-hint">Confira o currículo, a vaga e o roteiro antes de aplicar no Copiloto.</p>
+                  </div>
+                </div>
+
+                <div class="settings-two-col">
+                  <div class="settings-stack">
+                    <label for="resume">Currículo e experiência confirmada
+                      <textarea id="resume" rows="5" maxlength="12000" placeholder="Resumo profissional verificado. Não inclua segredos ou credenciais."></textarea>
+                    </label>
+                    <details><summary>Ferramentas de IA e projetos pessoais</summary><p>Adicione ao currículo uma linha por resposta confirmada. Use o idioma em que pretende falar. Para cadastrar as duas versões, repita as linhas com PT ou EN.</p><p><code>AI tools EN: …</code><br><code>Personal projects EN: …</code><br><code>Ferramentas de IA PT: …</code><br><code>Projetos pessoais PT: …</code></p></details>
+                    <p id="resumeTailoringStatus" class="subtle" role="status"></p>
+                    <button id="restoreResume" type="button" class="ghost" hidden>Restaurar currículo anterior</button>
+
+                    <label for="job">Descrição da vaga nesta sessão
+                      <textarea id="job" rows="5" maxlength="8000" placeholder="Requisitos e responsabilidades da vaga ativa."></textarea>
+                    </label>
+                  </div>
+
+                  <div class="settings-stack">
+                    <label for="playbook">Roteiro de entrevista (opcional)
+                      <textarea id="playbook" rows="5" maxlength="13000" placeholder="Histórias STAR verificadas, apresentação pessoal, disponibilidade e pontos fortes."></textarea>
+                    </label>
+                    <div class="button-row">
+                      <button id="loadGeneralPlaybook" type="button" class="ghost">Carregar respostas gerais</button>
+                      <label class="inline-check">
+                        <input id="reusablePlaybook" type="checkbox" />
+                        <span>Reutilizar entre vagas</span>
+                      </label>
+                    </div>
+                    <p id="playbookLibraryStatus" class="field-hint" role="status">As respostas gerais confirmadas já estão disponíveis no Copiloto.</p>
+                    <p id="playbookScopeStatus" class="callout warn" role="status" hidden>Roteiro vinculado à vaga anterior. Edite o texto para usá-lo na vaga atual ou limpe a preparação.</p>
+
+                    <label for="style">Estilo de resposta falada
+                      <textarea id="style" rows="3" maxlength="1500">Natural spoken English, concise and senior-level. No bullet points or textbook tone. Never invent my experience; if a personal example is missing, give me a safe framing to adapt.</textarea>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 2. Preferences Group -->
+            <div class="settings-section-divider settings-span-full">
+              <h2>Preferências</h2>
+              <p class="subtle">Aparência, áudio, janela flutuante e controle de privacidade da sessão.</p>
+            </div>
+
+            <!-- Appearance & Reading -->
+            <section class="studio-card" aria-labelledby="secAppearanceHeading">
+              <div class="card-head">
+                <h3 id="secAppearanceHeading">Aparência e leitura</h3>
+                <span class="badge">Acessibilidade</span>
+              </div>
+              <div class="settings-stack">
+                <div class="theme-picker-block">
+                  <span id="appThemePickerLabel" class="theme-picker-label">Tema da interface</span>
+                  <div id="appThemePicker" class="theme-picker-grid" role="radiogroup" aria-labelledby="appThemePickerLabel">
+                    <button type="button" role="radio" class="theme-option" data-theme-value="light" aria-checked="false" tabindex="-1">
+                      <span class="theme-swatch-bar" aria-hidden="true">
+                        <span class="theme-swatch-side"></span>
+                        <span class="theme-swatch-main"><span class="theme-swatch-dot"></span><span class="theme-swatch-dot theme-swatch-dot-ok"></span><span class="theme-swatch-line"></span></span>
+                      </span>
+                      <span class="theme-option-head">
+                        <span class="theme-option-name">Light</span>
+                        <span class="theme-option-check" aria-hidden="true">✓ Ativo</span>
+                      </span>
+                      <span class="theme-option-desc">Claro · Limpo e profissional</span>
+                    </button>
+                    <button type="button" role="radio" class="theme-option" data-theme-value="dark" aria-checked="true" tabindex="0">
+                      <span class="theme-swatch-bar" aria-hidden="true">
+                        <span class="theme-swatch-side"></span>
+                        <span class="theme-swatch-main"><span class="theme-swatch-dot"></span><span class="theme-swatch-dot theme-swatch-dot-ok"></span><span class="theme-swatch-line"></span></span>
+                      </span>
+                      <span class="theme-option-head">
+                        <span class="theme-option-name">Dark</span>
+                        <span class="theme-option-check" aria-hidden="true">✓ Ativo</span>
+                      </span>
+                      <span class="theme-option-desc">Neutro · VS Code / GitHub</span>
+                    </button>
+                    <button type="button" role="radio" class="theme-option" data-theme-value="dracula" aria-checked="false" tabindex="-1">
+                      <span class="theme-swatch-bar" aria-hidden="true">
+                        <span class="theme-swatch-side"></span>
+                        <span class="theme-swatch-main"><span class="theme-swatch-dot"></span><span class="theme-swatch-dot theme-swatch-dot-ok"></span><span class="theme-swatch-line"></span></span>
+                      </span>
+                      <span class="theme-option-head">
+                        <span class="theme-option-name">Dracula</span>
+                        <span class="theme-option-check" aria-hidden="true">✓ Ativo</span>
+                      </span>
+                      <span class="theme-option-desc">Escuro dev · Paleta Dracula</span>
+                    </button>
+                    <button type="button" role="radio" class="theme-option" data-theme-value="monokai" aria-checked="false" tabindex="-1">
+                      <span class="theme-swatch-bar" aria-hidden="true">
+                        <span class="theme-swatch-side"></span>
+                        <span class="theme-swatch-main"><span class="theme-swatch-dot"></span><span class="theme-swatch-dot theme-swatch-dot-ok"></span><span class="theme-swatch-line"></span></span>
+                      </span>
+                      <span class="theme-option-head">
+                        <span class="theme-option-name">Monokai</span>
+                        <span class="theme-option-check" aria-hidden="true">✓ Ativo</span>
+                      </span>
+                      <span class="theme-option-desc">Escuro quente · Paleta Monokai</span>
+                    </button>
+                  </div>
+                </div>
+                <label for="appLayoutSelect">Navegação
+                  <select id="appLayoutSelect">
+                    <option value="workspace">Workspace (barra lateral)</option>
+                    <option value="focus">Foco (barra inferior)</option>
+                  </select>
+                </label>
+                <label for="spokenSizeSettingsRange">
+                  <span>Tamanho da resposta no Copiloto (<strong id="spokenSizeSettingsLabel" class="mono">18px</strong>)</span>
+                  <input id="spokenSizeSettingsRange" type="range" min="15" max="32" value="18" />
+                </label>
+                <label for="splitWidthSettingsRange">
+                  <span>Proporção das colunas no Copiloto (<strong id="splitWidthSettingsLabel" class="mono">44% / 56%</strong>)</span>
+                  <input id="splitWidthSettingsRange" type="range" min="35" max="60" value="44" />
+                </label>
+              </div>
+            </section>
+
+            <!-- Audio & Transcription -->
+            <section class="studio-card" aria-labelledby="secAudioHeading">
+              <div class="card-head">
+                <h3 id="secAudioHeading">Áudio e transcrição</h3>
+                <span class="badge online">100% local</span>
+              </div>
+              <div class="settings-stack">
+                <label for="language">Idioma do reconhecimento e respostas
+                  <select id="language">
+                    <option value="en">Inglês (US) — Moonshine + Whisper</option>
+                    <option value="pt">Português (BR) — Whisper local</option>
+                  </select>
+                </label>
+
+                <label for="meetingTerms">
+                  <span class="field-label-row">
+                    <span>Vocabulário da reunião</span>
+                    <small id="meetingTermsCounter" class="mono subtle">0 / 400 caracteres</small>
+                  </span>
+                  <textarea id="meetingTerms" rows="3" maxlength="400" placeholder="Siglas, serviços e nomes próprios para melhorar a transcrição"></textarea>
+                </label>
+                <p class="field-hint">Captura apenas o áudio da guia compartilhada. O microfone local permanece fora da captura.</p>
+              </div>
+            </section>
+
+            <!-- Overlay Preferences -->
+            <section class="studio-card" aria-labelledby="secOverlayHeading">
+              <div class="card-head">
+                <h3 id="secOverlayHeading">Overlay (Picture-in-Picture)</h3>
+                <span id="pipSupportBadge" class="badge">Document PiP</span>
+              </div>
+              <div class="settings-stack">
+                <label for="pipThemeSelect">Tema do overlay
+                  <div class="pip-theme-row">
+                    <select id="pipThemeSelect">
+                      <option value="dark">Dark (neutro)</option>
+                      <option value="dracula">Dracula</option>
+                      <option value="monokai">Monokai</option>
+                      <option value="light">Light (claro)</option>
+                    </select>
+                    <button id="pipMatchAppThemeBtn" type="button" class="ghost">Usar tema do app</button>
+                  </div>
+                </label>
+                <label for="pipFontSizeRange">
+                  <span>Tamanho da fonte no overlay (<strong id="pipFontSizeLabel" class="mono">20px</strong>)</span>
+                  <input id="pipFontSizeRange" type="range" min="12" max="48" step="2" value="20" />
+                </label>
+                <div>
+                  <button id="pipOpenFromSettingsBtn" type="button" class="ghost">Abrir ou fechar overlay</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Conversation Assist -->
+            <section class="studio-card" aria-labelledby="secAssistHeading">
+              <div class="card-head">
+                <h3 id="secAssistHeading">Frases de apoio (Conversation Assist)</h3>
+                <span class="badge accent">Local</span>
+              </div>
+              <div class="settings-stack">
+                <label class="inline-check">
+                  <input id="conversationAssistToggle" type="checkbox" checked />
+                  <span>Mostrar frases-ponte em inglês enquanto a resposta principal carrega</span>
+                </label>
+                <p class="field-hint">Seleção local e determinística, sem chamadas externas. Desaparece assim que a resposta começa a chegar.</p>
+                <div class="tag-cluster" lang="en">
+                  <span class="pill">"That's a great question."</span>
+                  <span class="pill">"Let me think of a relevant example."</span>
+                  <span class="pill">"It depends on the context and requirements."</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Privacy, Local Mode & Consent (Always Visible) -->
+            <section class="studio-card settings-span-full settings-privacy-card" aria-labelledby="secPrivacyHeading">
+              <div class="card-head">
+                <div>
+                  <h3 id="secPrivacyHeading">Modo local e privacidade</h3>
+                  <p class="subtle">O processamento padrão roda 100% no seu computador. O uso opcional em nuvem exige consentimento explícito e liberação dos gates.</p>
+                </div>
+                <div class="settings-privacy-badges">
+                  <span id="llmProviderStateBadge" class="badge online">Somente local</span>
+                  <span class="badge">Fail-closed</span>
+                </div>
+              </div>
+              <div class="settings-stack">
+                <p id="llmProviderSummary" class="subtle" role="status">Modo local ativo (Ollama). Nenhuma chamada externa configurada.</p>
+                <p id="llmProviderFeedback" class="callout warn" role="status" aria-live="polite" hidden></p>
+                <label class="inline-check">
+                  <input id="llmCloudConsent" type="checkbox" />
+                  <span id="llmConsentScope">Autorizo o servidor a enviar um prompt genérico padronizado ao Groq (<code>api.groq.com</code>) apenas para conceitos técnicos genéricos reconhecidos (somente em uma sessão autorizada pelo servidor, inclusive beta privada). Pergunta bruta, código, SQL, currículo, vaga, roteiro, salário, áudio e reuniões permanecem 100% locais. Posso revogar a qualquer momento.</span>
+                </label>
+                <p class="field-hint">Política CSP estrita, proteção loopback em <code>127.0.0.1</code> e guarda contra afirmações pessoais sem evidência.</p>
+              </div>
+            </section>
+
+            <!-- 3. Advanced (Providers, Release Gates & Diagnostics) -->
+            <details id="settingsAdvanced" class="studio-card settings-span-full settings-advanced">
+              <summary class="settings-advanced-summary">
+                <div class="settings-advanced-title">
+                  <h2>Avançado</h2>
+                  <span class="subtle">Provedores de IA, gates de liberação e diagnóstico</span>
+                </div>
+                <span id="diagAppVersion" class="badge mono">v3.7.0-rc.3</span>
+              </summary>
+
+              <div class="settings-advanced-body">
+                <!-- Local AI Provider -->
+                <section class="settings-advanced-panel" aria-labelledby="secLocalAiHeading">
+                  <div class="card-head">
+                    <h3 id="secLocalAiHeading">Provedor local (Ollama)</h3>
+                    <span class="badge accent">Padrão offline</span>
+                  </div>
+                  <div class="settings-stack">
+                    <label for="codingLanguage">Linguagem padrão no modo Coding
+                      <select id="codingLanguage">
+                        <option value="csharp" selected>C# (padrão — validação Roslyn local)</option>
+                        <option value="typescript">TypeScript</option>
+                        <option value="javascript">JavaScript</option>
+                        <option value="sql">SQL</option>
+                        <option value="auto">Automática</option>
+                      </select>
+                    </label>
+                    <p class="field-hint">Respostas preparadas têm prioridade máxima. Perguntas abertas, pessoais, salariais, código/SQL e fallback rodam localmente via Ollama sem custo por token.</p>
+                  </div>
+                </section>
+
+                <!-- Cloud Provider & Release Gates -->
+                <section id="llmProviderSection" class="settings-advanced-panel" aria-labelledby="llmProviderHeading">
+                  <div class="card-head">
+                    <div>
+                      <h3 id="llmProviderHeading">Provedor em nuvem (Groq) e gates de liberação</h3>
+                      <p class="field-hint">O escopo de envio depende da autorização escolhida ao iniciar a sessão.</p>
+                    </div>
+                  </div>
+
+                  <div class="settings-two-col">
+                    <div class="settings-stack">
+                      <label for="llmMode">Modo de operação
+                        <select id="llmMode">
+                          <option value="local" selected>Local (somente Ollama — padrão)</option>
+                          <option value="hybrid">Híbrido (Groq para conceitos genéricos + Ollama local)</option>
+                          <option value="cloud">Nuvem (Groq preferencial para conceitos genéricos)</option>
+                        </select>
+                      </label>
+                      <label for="llmCloudModel">Modelo em nuvem (allowlist Groq)
+                        <select id="llmCloudModel">
+                          <option value="openai/gpt-oss-20b" selected>openai/gpt-oss-20b (menor latência)</option>
+                          <option value="openai/gpt-oss-120b">openai/gpt-oss-120b (maior capacidade)</option>
+                        </select>
+                      </label>
+                    </div>
+
+                    <div class="settings-stack">
+                      <div class="gate-status-box" aria-label="Estado dos gates de liberação em produção">
+                        <strong>Gates de produção (servidor)</strong>
+                        <div class="gate-row">
+                          <span class="mono">CLOUD_RELEASE_AUTHORIZED</span>
+                          <span id="gateCloudRelease" class="badge mono error">false (fechado)</span>
+                        </div>
+                        <div class="gate-row">
+                          <span class="mono">SECURITY_EVIDENCE_VERIFIED</span>
+                          <span id="gateSecurityEvidence" class="badge mono error">false (pendente V1-RF-026)</span>
+                        </div>
+                        <div class="gate-row">
+                          <span class="mono">OWNER_RELEASE_AUTHORIZED</span>
+                          <span id="gateOwnerRelease" class="badge mono error">false (aguardando owner)</span>
+                        </div>
+                      </div>
+
+                      <details class="provider-setup-details">
+                        <summary>Configuração segura fora do navegador (quando autorizado)</summary>
+                        <p class="subtle">A chave <code>GROQ_API_KEY</code> permanece estritamente no servidor (nunca no DOM, storage ou Git). A liberação em produção permanece bloqueada até o fechamento formal do gate <code>V1-RF-026</code>.</p>
+                        <p class="subtle">Beta privada: confirme ZDR na conta e use o procedimento temporário do README em PowerShell. Selecione Híbrido e marque o consentimento apenas para a sessão autorizada. Desmarque para interromper o envio.</p>
+                      </details>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Diagnostics & Automation -->
+                <section class="settings-advanced-panel" aria-labelledby="secDiagHeading">
+                  <div class="card-head">
+                    <h3 id="secDiagHeading">Diagnóstico e automação</h3>
+                  </div>
+                  <div class="settings-two-col">
+                    <div class="settings-stack">
+                      <label class="inline-check">
+                        <input id="autoAnswer" type="checkbox" checked />
+                        <span>Sugerir resposta automaticamente ao detectar perguntas completas no áudio da aba</span>
+                      </label>
+                      <p class="field-hint">Telemetria numérica mantida apenas na memória da aba (sem áudio, transcrições ou credenciais).</p>
+                    </div>
+                    <div class="kpi-grid">
+                      <div class="kpi-card">
+                        <span class="kpi-label">Motor ASR</span>
+                        <span id="diagAsrMode" class="subtle mono">—</span>
+                      </div>
+                      <div class="kpi-card">
+                        <span class="kpi-label">1º token médio</span>
+                        <span id="diagAvgFirstToken" class="kpi-value">—</span>
+                      </div>
+                      <div class="kpi-card">
+                        <span class="kpi-label">Atividade da sessão</span>
+                        <span id="diagSessionTurns" class="subtle mono">0 respostas</span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </details>
+          </form>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Focus Mode Compact Bottom Navigation -->
+    <nav class="studio-bottom-nav no-print" aria-label="Navegação compacta de foco">
+      <div class="bottom-nav-track">
+        <div id="focusBottomNav" class="bottom-nav-items">
+          <a class="bottom-nav-link" href="#copilot" data-module="copilot" aria-current="page">
+            <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>
+            <span>Copiloto</span>
+          </a>
+          <a class="bottom-nav-link" href="#history" data-module="history">
+            <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg>
+            <span>Histórico</span>
+          </a>
+          <a class="bottom-nav-link" href="#opportunities" data-module="opportunities">
+            <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8ZM8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>
+            <span>Vagas</span>
+          </a>
+          <a class="bottom-nav-link" href="#profile" data-module="profile">
+            <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 20a8 6 0 0 1 16 0"/></svg>
+            <span>Perfil</span>
+          </a>
+          <a class="bottom-nav-link" href="/playbook.html" data-module="playbook">
+            <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 1 4 17.5v-12ZM20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 0 2.5-2.5v-12Z"/></svg>
+            <span>Playbook</span>
+          </a>
+          <a class="bottom-nav-link" href="/study.html" data-module="study">
+            <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5-10-5ZM6 11.5v5.5c2 2 10 2 12 0v-5.5"/></svg>
+            <span>Estudar</span>
+          </a>
+          <a class="bottom-nav-link" href="/cv.html" data-module="cv">
+            <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h9l5 5v13H6V3ZM15 3v5h5M9 13h6M9 17h4"/></svg>
+            <span>CV</span>
+          </a>
+          <a class="bottom-nav-link" href="#settings" data-module="settings">
+            <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h8m4 0h4M4 17h4m4 0h8M12 4h4v6h-4V4ZM8 14h4v6H8v-6Z"/></svg>
+            <span>Ajustes</span>
+          </a>
+        </div>
+        <div class="bottom-nav-quick">
+          <button id="focusCaptureBtn" type="button" class="primary">▶ Capturar</button>
+          <button id="focusOverlayBtn" type="button" class="ghost">⧉ Overlay</button>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <p id="message" class="toast no-print" role="status" hidden></p>
+
+  <dialog id="profileReminderDialog" class="profile-reminder" aria-labelledby="profileReminderTitle">
+    <form method="dialog">
+      <h2 id="profileReminderTitle">Seus ajustes estão vazios</h2>
+      <p>Currículo, descrição da vaga e playbook não foram carregados nesta sessão. Você pode continuar, mas respostas pessoais terão menos contexto.</p>
+      <div class="dialog-bottom reminder-actions">
+        <button value="cancel" type="submit" class="ghost">Cancelar</button>
+        <button value="continue" type="submit">Continuar sem ajustes</button>
+        <button value="settings" class="primary" type="submit">Abrir Ajustes para carregar</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

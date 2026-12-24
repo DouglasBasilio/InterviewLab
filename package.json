@@ -1,0 +1,31 @@
+{
+  "name": "interview-lab-local",
+  "version": "3.7.0-rc.3",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "dev": "node --watch server/index.mjs",
+    "test": "node --test --test-concurrency=2 tests/*.test.mjs",
+    "check": "node scripts/check-syntax.mjs",
+    "test:python": "python -I -m unittest discover -s python -p \"test_*.py\"",
+    "ci:local": "node scripts/ci-local.mjs",
+    "smoke": "node scripts/smoke-generic.mjs",
+    "check:workflows": "node scripts/check-workflows.mjs --strict",
+    "guard": "node scripts/public-source-guard.mjs",
+    "test:coverage": "node scripts/coverage.mjs",
+    "ci": "node scripts/ci-local.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "multer": "^2.0.2",
+    "pdfjs-dist": "^6.4.299",
+    "pdfkit": "^0.20.2",
+    "ws": "^8.23.0"
+  }
+}

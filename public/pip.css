@@ -1,0 +1,408 @@
+/* Isolated Document Picture-in-Picture overlay stylesheet (same-origin external CSS, strict CSP compliant).
+   Derives all theme colors from centralized semantic design tokens in studio-tokens.css
+   so Light, Dark, Dracula, Monokai, and future themes stay 100% consistent without duplication. */
+:root {
+  --pip-bg: var(--bg, #0e1116);
+  --pip-bar: var(--frame, #13171e);
+  --pip-surface: var(--surface, #161b22);
+  --pip-border: var(--rule, #2d3542);
+  --pip-ink: var(--speech-ink, #eef3f8);
+  --pip-muted: var(--speech-muted, #9eaab9);
+  --pip-accent: var(--accent, #6cb0ff);
+  --pip-ok-bg: var(--ok-bg, #12261a);
+  --pip-ok-ink: var(--ok, #4cd36b);
+  --pip-ok-border: var(--ok-border, #255436);
+  --pip-warn-bg: var(--warn-bg, #2b2212);
+  --pip-warn-ink: var(--warn, #e6b84c);
+  --pip-warn-border: var(--warn-border, #5c461b);
+  --pip-info-bg: var(--info-bg, #132433);
+  --pip-info-ink: var(--info, #66c7f4);
+  --pip-info-border: var(--info-border, #284c6b);
+  --pip-assist-bg: var(--assist-bg, #152436);
+  --pip-assist-border: var(--assist-border, #31547a);
+  --pip-assist-ink: var(--assist-ink, #d8ecff);
+  --pip-assist-muted: var(--assist-muted, #99c7f2);
+  --pip-btn-bg: var(--action-secondary-bg, #1c222b);
+  --pip-btn-hover: var(--action-secondary-hover, #252d39);
+  --pip-btn-ink: var(--action-secondary-ink, #e6edf3);
+  --pip-code-bg: var(--code-bg, #0d1016);
+  --pip-code-ink: var(--code-ink, #e6edf3);
+  --pip-focus: var(--focus, #6cb0ff);
+  --fs: 20px;
+}
+
+/* Pure CSS font-size scale (12px–48px) driven by data-fs attribute without inline styles. */
+:root[data-fs="12"] { --fs: 12px; }
+:root[data-fs="13"] { --fs: 13px; }
+:root[data-fs="14"] { --fs: 14px; }
+:root[data-fs="15"] { --fs: 15px; }
+:root[data-fs="16"] { --fs: 16px; }
+:root[data-fs="17"] { --fs: 17px; }
+:root[data-fs="18"] { --fs: 18px; }
+:root[data-fs="19"] { --fs: 19px; }
+:root[data-fs="20"] { --fs: 20px; }
+:root[data-fs="21"] { --fs: 21px; }
+:root[data-fs="22"] { --fs: 22px; }
+:root[data-fs="23"] { --fs: 23px; }
+:root[data-fs="24"] { --fs: 24px; }
+:root[data-fs="25"] { --fs: 25px; }
+:root[data-fs="26"] { --fs: 26px; }
+:root[data-fs="27"] { --fs: 27px; }
+:root[data-fs="28"] { --fs: 28px; }
+:root[data-fs="29"] { --fs: 29px; }
+:root[data-fs="30"] { --fs: 30px; }
+:root[data-fs="31"] { --fs: 31px; }
+:root[data-fs="32"] { --fs: 32px; }
+:root[data-fs="33"] { --fs: 33px; }
+:root[data-fs="34"] { --fs: 34px; }
+:root[data-fs="35"] { --fs: 35px; }
+:root[data-fs="36"] { --fs: 36px; }
+:root[data-fs="37"] { --fs: 37px; }
+:root[data-fs="38"] { --fs: 38px; }
+:root[data-fs="39"] { --fs: 39px; }
+:root[data-fs="40"] { --fs: 40px; }
+:root[data-fs="41"] { --fs: 41px; }
+:root[data-fs="42"] { --fs: 42px; }
+:root[data-fs="43"] { --fs: 43px; }
+:root[data-fs="44"] { --fs: 44px; }
+:root[data-fs="45"] { --fs: 45px; }
+:root[data-fs="46"] { --fs: 46px; }
+:root[data-fs="47"] { --fs: 47px; }
+:root[data-fs="48"] { --fs: 48px; }
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--pip-bg);
+  color: var(--pip-ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--pip-bar);
+  border-bottom: 1px solid var(--pip-border);
+  flex: none;
+}
+
+.bar-brand {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--pip-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.bar-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pip-accent);
+  flex: none;
+}
+
+.bar-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.bar-size {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 11px;
+  color: var(--pip-muted);
+  min-width: 32px;
+  text-align: center;
+}
+
+.bar button {
+  background: var(--pip-btn-bg);
+  color: var(--pip-btn-ink);
+  border: 1px solid var(--pip-border);
+  border-radius: 7px;
+  padding: 3px 8px;
+  min-height: 26px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.bar button:hover:not(:disabled) {
+  background: var(--pip-btn-hover);
+  border-color: var(--rule-strong, var(--pip-border));
+  filter: none;
+}
+
+.bar button:active:not(:disabled) {
+  background: var(--active-bg, var(--pip-btn-hover));
+}
+
+.bar button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.bar button:focus-visible {
+  outline: 2px solid var(--pip-focus);
+  outline-offset: 2px;
+}
+
+#view {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px 14px 16px;
+  font-size: var(--fs, 20px);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  color: var(--pip-muted);
+  text-align: center;
+  margin: 28px 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.pip-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--pip-border);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.pip-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid var(--pip-border);
+  background: var(--pip-surface);
+  color: var(--pip-ink);
+  white-space: nowrap;
+}
+
+.pip-badge-ok {
+  background: var(--pip-ok-bg);
+  color: var(--pip-ok-ink);
+  border-color: var(--pip-ok-border);
+}
+
+.pip-badge-info {
+  background: var(--pip-info-bg);
+  color: var(--pip-info-ink);
+  border-color: var(--pip-info-border);
+}
+
+.pip-badge-warn {
+  background: var(--pip-warn-bg);
+  color: var(--pip-warn-ink);
+  border-color: var(--pip-warn-border);
+}
+
+.pip-badge-err {
+  background: var(--err-bg, #2e171b);
+  color: var(--err, #ff8080);
+  border-color: var(--err-border, #632d36);
+}
+
+.pip-meta-detail {
+  color: var(--pip-muted);
+  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+/* Conversation Assist — Key Phrases inside Native PiP (V1-RF-030) */
+.assist-bridge {
+  margin: 0 0 10px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px dashed var(--pip-assist-border);
+  background: var(--pip-assist-bg);
+  color: var(--pip-assist-ink);
+  display: grid;
+  gap: 3px;
+}
+
+.assist-bridge-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--pip-assist-muted);
+}
+
+.assist-bridge-phrase {
+  margin: 0;
+  font-size: max(13px, 0.85em);
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--pip-assist-ink);
+}
+
+.answer-card,
+.answer-card:first-child,
+.coding-card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+}
+
+.answer-question {
+  color: var(--pip-muted);
+  font-size: max(12px, 0.62em);
+  font-weight: 650;
+  line-height: 1.38;
+  margin: 0 0 8px;
+  white-space: pre-wrap;
+}
+
+.sec-label,
+.coding-title {
+  color: var(--pip-accent);
+  font-size: max(10px, 0.52em);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 5px;
+}
+
+.answer-text,
+.sec-text,
+.coding-text,
+.gloss-item {
+  color: var(--pip-ink);
+  font-size: 1em;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.answer-text.is-pending {
+  color: var(--pip-muted);
+  font-size: max(12px, 0.68em);
+  font-style: italic;
+}
+
+.gloss-item b {
+  color: var(--pip-accent);
+}
+
+.sec-block {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--pip-border);
+}
+
+.sec-text.muted,
+.coding-note,
+.design-intro {
+  color: var(--pip-muted);
+}
+
+.coding-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--pip-accent);
+  font-size: max(12px, 0.62em);
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.coding-head .tag {
+  background: var(--pip-info-bg);
+  color: var(--pip-info-ink);
+  border: 1px solid var(--pip-info-border);
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 11px;
+}
+
+.coding-code {
+  margin: 6px 0 0;
+  background: var(--pip-code-bg);
+  color: var(--pip-code-ink);
+  border: 1px solid var(--pip-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: max(12px, 0.68em);
+  line-height: 1.48;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.unverified {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--pip-warn-bg);
+  border: 1px solid var(--pip-warn-border);
+  color: var(--pip-warn-ink);
+  font-size: max(12px, 0.68em);
+  font-weight: 600;
+  line-height: 1.42;
+}
+
+@media (max-width: 360px) {
+  .bar {
+    padding: 5px 8px;
+  }
+  .bar-brand {
+    font-size: 11px;
+  }
+  #view {
+    padding: 10px 10px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

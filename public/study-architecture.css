@@ -1,0 +1,133 @@
+/* Architecture Diagrams & Study Callouts — Semantic theme-token driven (Light, Dark, Dracula, Monokai) */
+.card .clarification {
+  border-left: 3px solid var(--accent);
+  padding: 11px 14px;
+  background: var(--accent-soft);
+  color: var(--accent-soft-ink);
+  border-radius: 0 8px 8px 0;
+}
+
+.card .assumption {
+  padding: 11px 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  border-radius: 8px;
+}
+
+.design-intro {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.answer-card .architecture-figure {
+  margin-bottom: 0;
+}
+
+.scale-points {
+  padding-left: 20px;
+}
+
+.scale-points li {
+  font-size: 13.5px;
+  line-height: 1.55;
+  margin: 6px 0;
+}
+
+.architecture-figure {
+  margin: 14px 0 6px;
+  padding: 16px;
+  border: 1px solid var(--diagram-border, var(--rule));
+  border-radius: 10px;
+  background: var(--diagram-bg, var(--surface-2));
+  overflow-x: auto;
+}
+
+.architecture-figure figcaption {
+  margin-bottom: 10px;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.architecture-figure svg {
+  display: block;
+  width: 100%;
+  min-width: 620px;
+  height: auto;
+}
+
+.architecture-node rect {
+  fill: var(--diagram-node-bg);
+  stroke: var(--diagram-node-stroke);
+  stroke-width: 2;
+  rx: 12px;
+}
+
+.architecture-node text {
+  fill: var(--diagram-node-ink);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 650;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.architecture-node.presentation rect,
+.architecture-node.query rect {
+  fill: var(--diagram-pres-bg);
+  stroke: var(--diagram-pres-stroke);
+}
+
+.architecture-node.application rect {
+  fill: var(--diagram-app-bg);
+  stroke: var(--diagram-app-stroke);
+}
+
+.architecture-node.domain rect,
+.architecture-node.read rect {
+  fill: var(--diagram-domain-bg);
+  stroke: var(--diagram-domain-stroke);
+}
+
+.architecture-node.infrastructure rect,
+.architecture-node.source rect,
+.architecture-node.reference rect {
+  fill: var(--diagram-infra-bg);
+  stroke: var(--diagram-infra-stroke);
+}
+
+.architecture-note {
+  text-anchor: middle;
+  font-size: 13.5px;
+  fill: var(--diagram-note);
+}
+
+.architecture-edge {
+  fill: none;
+  stroke: var(--diagram-edge);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.architecture-figure marker path {
+  fill: var(--diagram-edge);
+}
+
+@media (max-width: 740px) {
+  .architecture-figure {
+    padding: 12px;
+  }
+}
+
+@media print {
+  .architecture-figure {
+    overflow: visible;
+  }
+  .architecture-figure svg {
+    min-width: 0;
+  }
+}

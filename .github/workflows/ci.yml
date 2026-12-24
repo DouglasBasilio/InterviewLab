@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    if: vars.ENABLE_CI == 'true'
+    name: test (${{ matrix.os }}, node 22)
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      - name: Install (lockfile only, no lifecycle scripts)
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Syntax check
+        run: npm run check
+      - name: Node tests with coverage
+        run: npm run test:coverage
+      - name: Upload LCOV report
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: coverage-lcov-${{ matrix.os }}
+          path: coverage/lcov.info
+          retention-days: 7
+          if-no-files-found: error
+      - name: Python unit tests
+        run: npm run test:python
+      - name: Generic-mode startup smoke
+        run: npm run smoke
+      - name: Workflow and governance validation
+        run: node scripts/check-workflows.mjs --strict
+
+  package:
+    if: vars.ENABLE_CI == 'true'
+    name: source integrity and isolated package install
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      - name: Source manifest and privacy guard (pristine checkout, before npm ci)
+        run: |
+          python -I scripts/generate-manifest.py
+          python -I verify-source.py --allow-git
+          node scripts/public-source-guard.mjs
+      - name: Build source package
+        run: python -I scripts/package-source.py --allow-git --out "$RUNNER_TEMP/dist"
+      - name: Install and test from the extracted package only
+        run: |
+          mkdir "$RUNNER_TEMP/pkg"
+          unzip -q "$RUNNER_TEMP"/dist/*.zip -d "$RUNNER_TEMP/pkg"
+          cd "$RUNNER_TEMP/pkg"
+          python -I scripts/generate-manifest.py
+          python -I verify-source.py --allow-git
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/ci-local.mjs
+      - name: Upload package checksums only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: source-package-sha256
+          path: ${{ runner.temp }}/dist/SHA256SUMS.txt
+          retention-days: 7
+          if-no-files-found: error

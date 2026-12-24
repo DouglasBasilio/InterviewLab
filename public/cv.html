@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gerador de CV - Interview Lab</title>
+  <link rel="stylesheet" href="/cv.css" />
+  <link rel="stylesheet" href="/cv-fixes.css?v=20261110-education-spacing" />
+  <script src="/cv.js?v=20261110-manual-cv" type="module" defer></script>
+</head>
+<body>
+  <header class="topbar no-print">
+    <a class="brand" href="/"><span>✦</span><div><strong>Interview Lab</strong><small>Gerador de CV alinhado à vaga</small></div></a>
+    <nav><a href="/">Voltar ao copiloto</a><a href="/playbook.html">Playbook</a><a href="/study.html">Estudar temas</a></nav>
+  </header>
+  <main class="workspace">
+    <aside class="builder no-print">
+      <h1>Gerar CV para uma vaga</h1>
+      <p class="intro">O gerador reorganiza somente fatos confirmados. Palavras-chave da vaga que não aparecem no seu histórico são mostradas como lacunas, não inseridas no CV.</p>
+      <div id="profileStatus" class="status-banner loading" role="status" aria-live="polite" aria-busy="true">
+        <span class="status-spinner" aria-hidden="true"></span>
+        <div class="status-copy">
+          <strong id="profileStatusTitle">Carregando perfil factual...</strong>
+          <p id="profileStatusMessage">Buscando os dados confirmados para habilitar a geração de CV.</p>
+        </div>
+        <button id="retryProfile" type="button" hidden>Tentar novamente</button>
+      </div>
+      <label>Título desejado no CV <input id="targetTitle" maxlength="100" placeholder="Ex.: Senior Backend .NET Engineer" /></label>
+      <label>Descrição da vaga <textarea id="jobDescription" rows="16" maxlength="20000" placeholder="Cole aqui a descrição completa da vaga..."></textarea></label>
+      <div class="button-row">
+        <button id="useCurrentJob" type="button">Usar vaga dos Ajustes</button>
+        <label class="file-button">Importar TXT<input id="jobFile" type="file" accept=".txt,.md,text/plain,text/markdown" /></label>
+      </div>
+      <button id="generateCv" class="primary" type="button" disabled>Gerar CV alinhado</button>
+      <button id="refineCvAi" class="secondary-action" type="button" disabled>Refinar resumo com IA local (opcional)</button>
+      <p id="generationStatus" class="status-message" role="status" aria-live="polite"></p>
+      <section class="audit" aria-live="polite">
+        <h2>Análise estratégica e evidências</h2>
+        <p id="jobFocus" class="intro" hidden>Foco identificado na descrição: testes e qualidade de software.</p>
+        <div id="alignmentSummary" class="evidence-list muted">Gere o CV para visualizar o posicionamento estratégico e adaptações aplicadas.</div>
+        <div><strong>Validação factual e estrutural</strong><div id="qualityGate" class="evidence-list muted">Nenhuma validação executada ainda.</div></div>
+        <div><strong>Requisitos obrigatórios com evidência direta</strong><div id="requiredEvidence" class="evidence-list muted">Gere o CV para analisar a vaga.</div></div>
+        <div><strong>Outros requisitos com evidência direta</strong><div id="otherEvidence" class="evidence-list muted">Nenhuma análise ainda.</div></div>
+        <div><strong>Experiência transferível ou parcial</strong><div id="transferableEvidence" class="evidence-list muted">Nenhuma correspondência parcial detectada.</div></div>
+        <div><strong>Declarados ou estudados - exigem contexto</strong><div id="declaredEvidence" class="evidence-list muted">Nenhuma análise ainda.</div></div>
+        <div><strong>Lacunas da vaga (não bloqueiam exportação)</strong><div id="missingEvidence" class="evidence-list muted">Nenhuma lacuna reconhecida.</div></div>
+        <div><strong>Experiências recuperadas</strong><div id="recoveredExperiences" class="evidence-list muted">Nenhuma experiência histórica selecionada.</div></div>
+        <div><strong>Divergências resolvidas ou pendentes</strong><div id="profileConflicts" class="evidence-list muted">Nenhuma divergência detectada.</div></div>
+        <div class="confirmations"><strong>Afirmações que só entram com sua confirmação</strong><div id="confirmationCandidates" class="confirmation-list"></div></div>
+      </section>
+      <div class="button-row actions">
+        <button id="editCv" type="button" disabled>Editar texto</button>
+        <button id="printCv" class="primary" type="button" disabled>Baixar PDF ATS</button>
+      </div>
+      <p id="exportStatus" class="export-status" role="status" aria-live="polite"></p>
+      <p class="privacy">Tudo é processado localmente. O PDF é gerado com texto real, pesquisável e extraível, em uma coluna para facilitar a leitura por ATS.</p>
+    </aside>
+    <section class="preview-wrap">
+      <div id="emptyPreview" class="empty-preview no-print" aria-busy="true">
+        <span aria-hidden="true">✦</span>
+        <h2 id="emptyPreviewTitle">Carregando perfil factual...</h2>
+        <p id="emptyPreviewMessage">Buscando os dados confirmados para montar e alinhar seu CV.</p>
+        <button id="emptyRetryProfile" type="button" class="empty-retry" hidden>Tentar novamente</button>
+      </div>
+      <article id="cvPreview" class="cv-document" hidden aria-label="Prévia do currículo"></article>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playbook — Interview Lab</title>
+<link rel="stylesheet" href="/study.css">
+<link rel="stylesheet" href="/playbook.css">
+<script src="/playbook.mjs?v=20261119-pr10" type="module"></script>
+</head>
+<body>
+<header><a class="back" href="/">← Interview Lab</a><span>PLAYBOOK DE ENTREVISTA · <a href="/study.html">ESTUDAR TEMAS</a> · <a href="/cv.html">GERAR CV</a></span></header>
+<main id="playbookApp">
+<section class="hero playbook-hero">
+  <p class="eyebrow">PLAYBOOK · BASE REUTILIZÁVEL + AJUSTES POR VAGA</p>
+  <h1>Revise suas respostas antes da entrevista.</h1>
+  <p>Consulte o playbook existente e prepare ajustes para cada vaga sem alterar a base original nem as outras vagas.</p>
+  <div id="playbookStats" class="stats" role="status">Carregando playbook local…</div>
+</section>
+
+<section class="playbook-opportunity" aria-label="Oportunidade do playbook">
+  <div class="playbook-opportunity-row">
+    <div class="playbook-opportunity-select">
+      <label for="playbookOpportunitySelect">Oportunidade</label>
+      <select id="playbookOpportunitySelect"><option value="">Sem oportunidade (base reutilizável)</option></select>
+    </div>
+    <span id="playbookOpportunityState" class="badge">Base reutilizável</span>
+  </div>
+  <p id="playbookOpportunityHint" class="subtle" role="status"></p>
+  <p class="subtle playbook-privacy">Ajustes ficam apenas neste perfil do navegador. Nesta versão são notas de preparação: não são enviados ao Copiloto nem tratados como fatos confirmados. O roteiro colado em Ajustes continua separado e vale só para a aba atual.</p>
+  <p id="playbookStorageWarning" class="playbook-feedback error" role="alert" hidden></p>
+</section>
+
+<div id="playbookConfirmBar" class="playbook-confirm" role="alertdialog" aria-labelledby="playbookConfirmMessage" hidden>
+  <p id="playbookConfirmMessage"></p>
+  <div class="playbook-confirm-actions">
+    <button id="playbookConfirmAccept" type="button" class="danger">Confirmar</button>
+    <button id="playbookConfirmCancel" type="button" class="secondary">Cancelar</button>
+  </div>
+</div>
+
+<div class="study-layout playbook-layout">
+  <aside>
+    <div class="filters">
+      <h2>Entradas do playbook</h2>
+      <label for="playbookSearch">Buscar pergunta, resposta ou categoria</label>
+      <input type="search" id="playbookSearch" maxlength="120" placeholder="yourself, liderança, async…" disabled>
+      <label for="playbookCategory">Categoria</label>
+      <select id="playbookCategory" disabled><option value="">Todas as categorias</option></select>
+      <label class="check"><input type="checkbox" id="playbookOnlyCustomized" disabled> Só as personalizadas nesta vaga</label>
+      <p id="playbookCount" role="status" aria-live="polite"></p>
+      <nav id="playbookList" class="playbook-list" aria-label="Entradas do playbook"></nav>
+      <p id="playbookNoResults" class="playbook-empty" role="status" hidden>Nenhuma entrada encontrada. Tente outro termo, outra categoria ou desmarque o filtro de personalizadas.</p>
+    </div>
+  </aside>
+  <section class="playbook-detail" aria-label="Conteúdo da entrada">
+    <p id="playbookUnavailable" class="playbook-empty error" role="alert" hidden>Playbook indisponível.</p>
+    <div id="playbookEmptySource" class="playbook-empty" role="status" hidden>
+      <h2>Nenhuma entrada de playbook disponível</h2>
+      <p>No modo genérico (padrão), o Interview Lab não carrega dados pessoais, então não há respostas para exibir. Configure um dataset privado local (veja o README) para revisar e personalizar seu playbook aqui.</p>
+    </div>
+    <p id="playbookDetailPlaceholder" class="playbook-empty" hidden>Selecione uma entrada na lista para ver o conteúdo completo.</p>
+    <article id="playbookDetailBody" class="card" hidden>
+      <p id="playbookDetailMeta" class="meta"></p>
+      <h2 id="playbookDetailTitle" tabindex="-1" lang="en"></h2>
+      <p><span id="playbookDetailBadge" class="badge"></span></p>
+      <p id="playbookFeedback" class="playbook-feedback" role="status" aria-live="polite" hidden></p>
+
+      <div id="playbookCustomBlock" class="playbook-custom" hidden>
+        <h3 id="playbookCustomLabel"></h3>
+        <p id="playbookCustomAnswer" class="spoken playbook-text" lang="en"></p>
+        <p id="playbookCustomUpdated" class="origin"></p>
+      </div>
+      <p id="playbookBaseChanged" class="playbook-feedback error" hidden>O conteúdo original foi atualizado depois desta personalização. Revise se o seu ajuste ainda faz sentido.</p>
+
+      <details id="playbookBaseWrap" class="playbook-base" open>
+        <summary id="playbookBaseSummary">Conteúdo original (base reutilizável)</summary>
+        <p id="playbookBaseAnswer" class="spoken playbook-text" lang="en"></p>
+      </details>
+
+      <div class="playbook-actions">
+        <button id="playbookEditBtn" type="button">Personalizar para esta vaga</button>
+        <button id="playbookRestoreBtn" type="button" class="secondary" hidden>Restaurar original</button>
+      </div>
+      <p id="playbookEditHint" class="subtle" hidden></p>
+
+      <form id="playbookEditor" class="playbook-editor" hidden>
+        <label id="playbookEditorLabel" for="playbookEditorText">Texto personalizado</label>
+        <textarea id="playbookEditorText" rows="9" maxlength="6000" lang="en" aria-describedby="playbookEditorCount playbookEditorHelp"></textarea>
+        <p id="playbookEditorHelp" class="subtle">Registre só o que você consegue sustentar. Requisitos da vaga não viram experiência sua. Ctrl + Enter salva; Esc cancela.</p>
+        <p class="playbook-editor-status"><span id="playbookEditorCount" class="subtle"></span> <span id="playbookEditorState" class="badge error" hidden>Não salvo</span></p>
+        <div class="playbook-actions">
+          <button id="playbookSaveBtn" type="submit">Salvar para esta vaga</button>
+          <button id="playbookCancelBtn" type="button" class="secondary">Cancelar</button>
+        </div>
+      </form>
+
+      <details id="playbookQuestionsBlock" hidden><summary>Variações da pergunta</summary><ul id="playbookDetailQuestions"></ul></details>
+      <details id="playbookFollowBlock" hidden><summary>Perguntas complementares para praticar</summary><ul id="playbookFollow"></ul></details>
+      <p id="playbookProvenance" class="origin"></p>
+    </article>
+  </section>
+</div>
+</main>
+<footer>InterviewLab — playbook local</footer>
+</body></html>

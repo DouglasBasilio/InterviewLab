@@ -1,0 +1,3 @@
+# Optional streaming ASR dependency (only required when STREAMING_CAPTIONS=1).
+# License: MIT (moonshine-voice). Model weights are cached locally under MOONSHINE_VOICE_CACHE.
+moonshine-voice>=0.1.6,<1
